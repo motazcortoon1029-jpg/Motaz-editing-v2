@@ -2,24 +2,40 @@ name: Build Android APK
 
 on:
   push:
-    branches: ["main", "master"]
+    branches: [main, master]
   workflow_dispatch:
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v5
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v5
+      - uses: actions/setup-java@v5
         with:
-          java-version: "21"
-          distribution: "temurin"
-          cache: "gradle"
+          java-version: 21
+          distribution: temurin
 
-      - name: Accept Android SDK licenses
-        run: |
-          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.3.1
+
+      - name: Accept SDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+
+      - name: Decode keystore
+        run: base64 -d debug.keystore.base64 > debug.keystore 2>/dev/null || true
+
+      - name: Fallback keystore
+        run: test -s debug.keystore || keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Debug
+
+      - name: Ensure env file
+        run: test -f .env.example || touch .env.example
+
+      - name: Build Debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MotazEditing-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
