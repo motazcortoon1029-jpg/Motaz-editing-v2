@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Motaz Editing</string>
+    <string name="studio_tagline">Cinema Grade • Audio Swap • Arabic Subtitles</string>
+    <string name="new_project_cta">Import Video</string>
+    <string name="recent_projects_title">Recent Projects</string>
+    <string name="empty_projects_title">Your Editing Studio Awaits</string>
+    <string name="empty_projects_subtitle">Pick a video clip to strip music, swap audio or record voiceovers, stylize with monochrome &amp; HD filters, and burn positioned Arabic subtitles.</string>
+    <string name="tab_trim">Trim</string>
+    <string name="tab_filters">Filters</string>
+    <string name="tab_audio">Audio</string>
+    <string name="tab_subtitles">Subtitles</string>
+    <string name="export_action">Export</string>
+    <string name="remove_original_audio">Remove Original Music / Audio</string>
+    <string name="add_bg_track">Pick Background Track</string>
+    <string name="record_voiceover">Record Voiceover</string>
+    <string name="stop_recording">Stop Recording</string>
+    <string name="mic_permission_needed">Microphone permission is needed to record a voiceover track.</string>
+    <string name="ai_notice_title">Sample Translation Mode (Firebase Not Enabled)</string>
+    <string name="ai_notice_body">AI English-to-Arabic translation requires Firebase AI Logic. Currently displaying clearly labeled sample Arabic translations—enable Firebase to connect live Gemini translation.</string>
+    <string name="translate_to_arabic">Translate EN → AR</string>
+    <string name="subtitle_position_title">Subtitle Position</string>
+    <string name="export_studio_title">Export &amp; Share</string>
+    <string name="start_export">Render High-Quality MP4</string>
+    <string name="cancel_export">Cancel Render</string>
+    <string name="save_to_gallery">Save to Gallery</string>
+    <string name="share_video">Share Video</string>
+</resources>
