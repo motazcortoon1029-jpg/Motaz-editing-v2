@@ -23,11 +23,8 @@ jobs:
       - name: Accept SDK licenses
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
 
-      - name: Decode keystore
-        run: base64 -d debug.keystore.base64 > debug.keystore 2>/dev/null || true
-
-      - name: Fallback keystore
-        run: test -s debug.keystore || keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Debug
+      - name: Create debug keystore
+        run: rm -f debug.keystore && keytool -genkeypair -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Debug
 
       - name: Ensure env file
         run: test -f .env.example || touch .env.example
